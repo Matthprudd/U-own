@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>U Own™ — Application membre</title>
+
+  <style>
+    :root {
+      --background: #050914;
+      --background-secondary: #091221;
+      --panel: #101a2f;
+      --panel-secondary: #16233d;
+      --border: rgba(255, 255, 255, 0.09);
+
+      --text: #f5f7fb;
+      --muted: #98a6bd;
+
+      --gold: #c99e55;
+      --gold-light: #f3d38b;
+
+      --green: #51d6a3;
+      --blue: #72d5ff;
+      --red: #ff8899;
+
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 12% 8%,
+          rgba(80, 117, 255, 0.18),
+          transparent 24%
+        ),
+        radial-gradient(
+          circle at 85% 10%,
+          rgba(243, 211, 139, 0.12),
+          transparent 22%
+        ),
+        linear-gradient(
+          180deg,
+          #030711,
+          #09111f 50%,
+          #040713
+        );
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Barre supérieure */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      min-height: 82px;
+      padding: 13px 20px;
+
+      background: rgba(5, 9, 20, 0.88);
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      min-width: 230px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 18px;
+
+      color: #101728;
+      font-size: 25px;
+      font-weight: 900;
+
+      background:
+        linear-gradient(
+          145deg,
+          var(--gold-light),
+          var(--gold)
+        );
+
+      box-shadow:
+        0 15px 35px rgba(201, 158, 85, 0.27);
+    }
+
+    .brand-name {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-slogan {
+      display: block;
+
+      margin-top: 3px;
+
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+    }
+
+    .search {
+      flex: 1;
+
+      padding: 12px 16px;
+
+      color: var(--text);
+
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+
+      outline: none;
+    }
+
+    .button {
+      padding: 11px 15px;
+
+      color: var(--text);
+
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(243, 211, 139, 0.35);
+    }
+
+    .button-primary {
+      color: #101728;
+      font-weight: 800;
+
+      background:
+        linear-gradient(
+          145deg,
+          var(--gold-light),
+          var(--gold)
+        );
+
+      border: none;
+    }
+
+    /* Structure générale */
+
+    .app {
+      width: min(1550px, calc(100% - 28px));
+      margin: 18px auto 34px;
+
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+    }
+
+    .sidebar,
+    .card {
+      background:
+        linear-gradient(
+          150deg,
+          rgba(16, 26, 47, 0.96),
+          rgba(8, 14, 27, 0.98)
+        );
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 100px;
+
+      height: calc(100vh - 120px);
+      padding: 16px;
+
+      overflow-y: auto;
+    }
+
+    .account-summary {
+      padding: 15px;
+
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 7px 10px;
+
+      color: #bff2dc;
+      font-size: 12px;
+      font-weight: 800;
+
+      background: rgba(81, 214, 163, 0.12);
+      border: 1px solid rgba(81, 214, 163, 0.24);
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+
+      background: var(--green);
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 12px var(--green);
+    }
+
+    .account-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+
+      margin-top: 13px;
+    }
+
+    .account-stat {
+      padding: 10px;
+
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 13px;
+    }
+
+    .account-stat label {
+      display: block;
+
+      margin-bottom: 4px;
+
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .account-stat strong {
+      font-size: 14px;
+    }
+
+    .navigation-title {
+      margin: 22px 10px 9px;
+
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .navigation {
+      display: grid;
+      gap: 7px;
+    }
+
+    .navigation button {
+      width: 100%;
+
+      padding: 13px 14px;
+
+      color: #dce4ef;
+      text-align: left;
+
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 16px;
+    }
+
+    .navigation button:hover,
+    .navigation button.active {
+      color: var(--gold-light);
+
+      background: rgba(243, 211, 139, 0.09);
+      border-color: rgba(243, 211, 139, 0.2);
+    }
+
+    .navigation button strong {
+      display: block;
+    }
+
+    .navigation button small {
+      display: block;
+
+      margin-top: 3px;
+
+      color: var(--muted);
+    }
+
+    .main {
+      display: grid;
+      gap: 18px;
+    }
+
+    .view {
+      display: none;
+      gap: 18px;
+    }
+
+    .view.active {
+      display: grid;
+    }
+
+    .padding {
+      padding: 22px;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 350px;
+
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 15px;
+
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1;
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin-top: 0;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      margin-top: 20px;
+    }
+
+    .hero-image {
+      position: relative;
+
+      min-height: 350px;
+
+      background-image:
+        url("sandbox:/mnt/data/maison_champêtre_moderne_au_coucher_du_soleil.png");
+
+      background-position: center;
+      background-size: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+
+      padding: 15px;
+
+      background: rgba(7, 16, 29, 0.82);
+      backdrop-filter: blur(10px);
+
+      border: 1px solid var(--border);
+      border-radius: 17px;
+    }
+
+    .hero-overlay strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    /* KPI */
+
+    .grid-four {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .kpi label {
+      display: block;
+
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .kpi strong {
+      display: block;
+
+      margin: 8px 0 6px;
+
+      font-size: 30px;
+    }
+
+    .positive {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 9px;
+
+      overflow: hidden;
+
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--gold),
+          var(--gold-light)
+        );
+
+      border-radius: inherit;
+    }
+
+    /* Propriétés */
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .property-card {
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          160deg,
+          #101a2e,
+          #0a1221
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .property-photo {
+      position: relative;
+
+      height: 220px;
+
+      background-position: center;
+      background-size: cover;
+    }
+
+    .property-badges {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      left: 13px;
+
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+
+      padding: 7px 9px;
+
+      color: var(--text);
+      font-size: 11px;
+
+      background: rgba(7, 16, 29, 0.79);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .tag-gold {
+      color: var(--gold-light);
+
+      background: rgba(201, 158, 85, 0.18);
+      border-color: rgba(243, 211, 139, 0.25);
+    }
+
+    .property-body {
+      padding: 17px;
+    }
+
+    .property-body h3 {
+      margin-bottom: 4px;
+    }
+
+    .property-location {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .property-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+
+      margin: 15px 0;
+    }
+
+    .metric {
+      padding: 10px;
+
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+    }
+
+    .metric label {
+      display: block;
+
+      margin-bottom: 4px;
+
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .metric strong {
+      font-size: 13px;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 8px;
+
+      margin-top: 13px;
+    }
+
+    /* Communauté et transparence */
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-item {
+      padding: 14px;
+
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+    }
+
+    .list-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .list-item p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    textarea,
+    .field {
+      width: 100%;
+
+      padding: 12px 13px;
+
+      color: var(--text);
+
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      outline: none;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 12px;
+
+      text-align: left;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    /* Modal */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+
+      display: none;
+      place-items: center;
+
+      padding: 20px;
+
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: 90vh;
+
+      overflow: auto;
+
+      background:
+        linear-gradient(
+          150deg,
+          #111b30,
+          #09111f
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 26px;
+
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 19px 21px;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+    }
+
+    .modal-content {
+      padding: 21px;
+    }
+
+    .modal-photo {
+      height: 280px;
+      margin-bottom: 16px;
+
+      background-position: center;
+      background-size: cover;
+
+      border-radius: 20px;
+    }
+
+    .close-button {
+      color: var(--text);
+      font-size: 26px;
+
+      background: transparent;
+      border: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      z-index: 300;
+
+      display: none;
+
+      padding: 13px 16px;
+
+      color: var(--text);
+
+      background: #14223d;
+      border: 1px solid rgba(114, 213, 255, 0.28);
+      border-radius: 13px;
+
+      transform: translateX(-50%);
+    }
+
+    .toast.visible {
+      display: block;
+    }
+
+    @media (max-width: 1150px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        top: 0;
+
+        height: auto;
+      }
+
+      .hero,
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-four,
+      .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        order: 3;
+        width: 100%;
+      }
+
+      .app {
+        width: calc(100% - 16px);
+      }
+
+      .grid-four,
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .padding {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">U</div>
+
+      <div>
+        <div class="brand-name">U OWN™</div>
+        <span class="brand-slogan">
+          OWN TOGETHER. BUILD FOREVER.
+        </span>
+      </div>
+    </div>
+
+    <input
+      id="globalSearch"
+      class="search"
+      placeholder="Rechercher une maison, un membre ou une transaction…"
+    />
+
+    <button
+      class="button button-primary"
+      onclick="openContribution()"
+    >
+      Ajouter une contribution
+    </button>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="account-summary">
+        <span class="status">
+          <span class="status-dot"></span>
+          Compte membre actif
+        </span>
+
+        <div class="account-grid">
+          <div class="account-stat">
+            <label>Contribution</label>
+            <strong id="sidebarContribution">
+              25 $ / mois
+            </strong>
+          </div>
+
+          <div class="account-stat">
+            <label>Unités</label>
+            <strong id="sidebarUnits">
+              425
+            </strong>
+          </div>
+
+          <div class="account-stat">
+            <label>Valeur estimée</label>
+            <strong id="sidebarValue">
+              438,60 $
+            </strong>
+          </div>
+
+          <div class="account-stat">
+            <label>Mois actifs</label>
+            <strong>
+              18 mois
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="navigation-title">
+        Navigation
+      </div>
+
+      <nav class="navigation">
+        <button
+          class="active"
+          data-view="home"
+        >
+          <strong>Accueil membre</strong>
+          <small>Vue générale</small>
+        </button>
+
+        <button data-view="portfolio">
+          <strong>Maisons</strong>
+          <small>Portefeuille immobilier</small>
+        </button>
+
+        <button data-view="community">
+          <strong>Communauté</strong>
+          <small>Apprentissage et mentorat</small>
+        </button>
+
+        <button data-view="transparency">
+          <strong>Transparence</strong>
+          <small>Revenus et dépenses</small>
+        </button>
+
+        <button data-view="account">
+          <strong>Mon compte</strong>
+          <small>Contribution et unités</small>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <!-- Accueil -->
+
+      <section
+        id="view-home"
+        class="view active"
+      >
+        <article class="card hero">
+          <div class="hero-copy">
+            <span class="eyebrow">
+              Plateforme membre
+            </span>
+
+            <h1>
+              Investir ensemble dès 25 $ par mois
+            </h1>
+
+            <p>
+              Suivez vos unités, les maisons détenues,
+              la prochaine acquisition et les
+              apprentissages de la communauté.
+            </p>
+
+            <div class="hero-actions">
+              <button
+                class="button button-primary"
+                onclick="changeView('portfolio')"
+              >
+                Voir les maisons
+              </button>
+
+              <button
+                class="button"
+                onclick="changeView('account')"
+              >
+                Mes contributions
+              </button>
+
+              <button
+                class="button"
+                onclick="changeView('transparency')"
+              >
+                Voir la transparence
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <div class="hero-overlay">
+              <strong>
+                Maison U Own no 4
+              </strong>
+
+              <p>
+                214 750 $ accumulés sur 300 000 $
+              </p>
+
+              <div class="progress">
+                <span style="width: 71.6%"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid-four">
+          <article class="card kpi">
+            <div class="padding">
+              <label>
+                Contribution mensuelle
+              </label>
+
+              <strong id="homeContribution">
+                25 $
+              </strong>
+
+              <span class="positive">
+                Contribution automatique active
+              </span>
+            </div>
+          </article>
+
+          <article class="card kpi">
+            <div class="padding">
+              <label>
+                Unités U Own
+              </label>
+
+              <strong id="homeUnits">
+                425
+              </strong>
+
+              <span>
+                Valeur unitaire démo : 1,03 $
+              </span>
+            </div>
+          </article>
+
+          <article class="card kpi">
+            <div class="padding">
+              <label>
+                Valeur estimée
+              </label>
+
+              <strong id="homeValue">
+                438,60 $
+              </strong>
+
+              <span class="positive">
+                + 3,2 %
+              </span>
+            </div>
+          </article>
+
+          <article class="card kpi">
+            <div class="padding">
+              <label>
+                Revenu net attribué
+              </label>
+
+              <strong id="homeIncome">
+                14,72 $
+              </strong>
+
+              <span>
+                Réinvestissement automatique
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="padding">
+            <h2>
+              Maisons du portefeuille
+            </h2>
+
+            <p>
+              Photos, valeur, équité et revenus
+              des propriétés collectives.
+            </p>
+
+            <div
+              id="homePropertyGrid"
+              class="property-grid"
+            ></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Portefeuille -->
+
+      <section
+        id="view-portfolio"
+        class="view"
+      >
+        <article class="card">
+          <div class="padding">
+            <span class="eyebrow">
+              Portefeuille immobilier
+            </span>
+
+            <h2>
+              Les maisons U Own
+            </h2>
+
+            <p>
+              Chaque fiche présente une vraie image,
+              la valeur estimée, l’équité,
+              le revenu net et le financement.
+            </p>
+
+            <div
+              id="portfolioGrid"
+              class="property-grid"
+            ></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Communauté -->
+
+      <section
+        id="view-community"
+        class="view"
+      >
+        <article class="card">
+          <div class="padding">
+            <span class="eyebrow">
+              Communauté
+            </span>
+
+            <h2>
+              Apprendre des partenaires
+            </h2>
+
+            <div class="grid-two">
+              <div>
+                <textarea
+                  id="communityPost"
+                  placeholder="Partager une astuce, une méthode ou une question…"
+                ></textarea>
+
+                <button
+                  class="button button-primary"
+                  style="margin-top: 9px"
+                  onclick="publishPost()"
+                >
+                  Publier
+                </button>
+
+                <div
+                  id="communityFeed"
+                  class="list"
+                  style="margin-top: 14px"
+                ></div>
+              </div>
+
+              <div class="list">
+                <div class="list-item">
+                  <strong>
+                    Sophie L.
+                  </strong>
+
+                  <p>
+                    A commencé à 25 $ par mois
+                    et mise sur la constance.
+                  </p>
+                </div>
+
+                <div class="list-item">
+                  <strong>
+                    Karim B.
+                  </strong>
+
+                  <p>
+                    Lit chaque rapport avant de voter
+                    et aide les nouveaux membres.
+                  </p>
+                </div>
+
+                <div class="list-item">
+                  <strong>
+                    Julie M.
+                  </strong>
+
+                  <p>
+                    Transforme les rapports complexes
+                    en explications simples.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Transparence -->
+
+      <section
+        id="view-transparency"
+        class="view"
+      >
+        <article class="card">
+          <div class="padding">
+            <span class="eyebrow">
+              Transparence financière
+            </span>
+
+            <h2>
+              Voir où va chaque dollar
+            </h2>
+
+            <div class="grid-four">
+              <div class="list-item">
+                <strong>
+                  Loyers reçus
+                </strong>
+
+                <p>
+                  9 860 $
+                </p>
+              </div>
+
+              <div class="list-item">
+                <strong>
+                  Dépenses
+                </strong>
+
+                <p>
+                  6 240 $
+                </p>
+              </div>
+
+              <div class="list-item">
+                <strong>
+                  Revenu net
+                </strong>
+
+                <p>
+                  3 620 $
+                </p>
+              </div>
+
+              <div class="list-item">
+                <strong>
+                  Réserve d’entretien
+                </strong>
+
+                <p>
+                  38 600 $
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="grid-two"
+              style="margin-top: 16px"
+            >
+              <div class="list-item">
+                <strong>
+                  Rapport de la Maison no 3
+                </strong>
+
+                <table>
+                  <tr>
+                    <th>Loyers</th>
+                    <td>3 850 $</td>
+                  </tr>
+
+                  <tr>
+                    <th>Hypothèque</th>
+                    <td>- 1 720 $</td>
+                  </tr>
+
+                  <tr>
+                    <th>Taxes et assurances</th>
+                    <td>- 610 $</td>
+                  </tr>
+
+                  <tr>
+                    <th>Entretien</th>
+                    <td>- 440 $</td>
+                  </tr>
+
+                  <tr>
+                    <th>Revenu net</th>
+                    <td>1 080 $</td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="list">
+                <div class="list-item">
+                  <strong>
+                    Remplacement du chauffe-eau
+                  </strong>
+
+                  <p>
+                    Dépense approuvée après inspection.
+                  </p>
+                </div>
+
+                <div class="list-item">
+                  <strong>
+                    Réserve d’entretien
+                  </strong>
+
+                  <p>
+                    Hausse approuvée par 72 % des membres.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Compte -->
+
+      <section
+        id="view-account"
+        class="view"
+      >
+        <article class="card">
+          <div class="padding">
+            <span class="eyebrow">
+              Mon compte
+            </span>
+
+            <h2>
+              Contribution et unités
+            </h2>
+
+            <div class="grid-two">
+              <div class="list-item">
+                <strong>
+                  Modifier ma contribution mensuelle
+                </strong>
+
+                <p>
+                  Choisissez un montant réaliste
+                  que vous pouvez maintenir.
+                </p>
+
+                <input
+                  id="monthlyContribution"
+                  class="field"
+                  type="number"
+                  min="1"
+                  value="25"
+                />
+
+                <button
+                  class="button button-primary"
+                  style="margin-top: 9px"
+                  onclick="saveContribution()"
+                >
+                  Enregistrer
+                </button>
+              </div>
+
+              <div class="list-item">
+                <strong>
+                  Résumé de mon compte
+                </strong>
+
+                <p id="accountSummary">
+                  25 $ par mois · 425 unités ·
+                  438,60 $ estimés
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fiche propriété -->
+
+  <div
+    id="propertyModal"
+    class="modal"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalPropertyName">
+          Maison
+        </h3>
+
+        <button
+          class="close-button"
+          onclick="closePropertyModal()"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <div
+          id="modalPropertyPhoto"
+          class="modal-photo"
+        ></div>
+
+        <div
+          id="modalPropertyDetails"
+          class="list"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="toast"
+    class="toast"
+  ></div>
+
+  <script>
+    const houses = [
+      {
+        id: 1,
+        name: "Maison U Own no 1",
+        city: "Montréal, Québec",
+        status: "Détenue",
+        value: "300 000 $",
+        equity: "128 000 $",
+        income: "1 140 $ / mois",
+        financed: 100,
+        image:
+          "sandbox:/mnt/data/maison_en_pierre_grise_et_jardin_soigné.png",
+        description:
+          "Maison résidentielle stabilisée avec un très bon taux d’occupation."
+      },
+      {
+        id: 2,
+        name: "Maison U Own no 2",
+        city: "Québec, Québec",
+        status: "Détenue",
+        value: "325 000 $",
+        equity: "142 000 $",
+        income: "1 400 $ / mois",
+        financed: 100,
+        image:
+          "sandbox:/mnt/data/maison_en_pierre_avec_balcons_fleuris.png",
+        description:
+          "Propriété bien située avec des travaux légers et un rendement stable."
+      },
+      {
+        id: 3,
+        name: "Maison U Own no 3",
+        city: "Trois-Rivières, Québec",
+        status: "Détenue",
+        value: "300 000 $",
+        equity: "115 000 $",
+        income: "1 080 $ / mois",
+        financed: 100,
+        image:
+          "sandbox:/mnt/data/façade_résidentielle_symétrique_ensoleillée.png",
+        description:
+          "Immeuble résidentiel collectif avec une bonne réserve d’entretien."
+      },
+      {
+        id: 4,
+        name: "Maison U Own no 4",
+        city: "En recherche",
+        status: "Objectif collectif",
+        value: "300 000 $",
+        equity: "214 750 $ accumulés",
+        income: "À venir",
+        financed: 71.6,
+        image:
+          "sandbox:/mnt/data/maison_champêtre_moderne_au_coucher_du_soleil.png",
+        description:
+          "Prochaine acquisition collective financée progressivement par les membres."
+      }
+    ];
+
+    let account =
+      JSON.parse(
+        localStorage.getItem("uOwnAccount")
+      ) || {
+        contribution: 25,
+        units: 425,
+        estimatedValue: 438.6,
+        income: 14.72
+      };
+
+    let posts =
+      JSON.parse(
+        localStorage.getItem("uOwnPosts")
+      ) || [
+        "La constance vaut plus qu’un gros montant impossible à maintenir.",
+        "Avant de voter, je vérifie le revenu net, la réserve et le risque principal."
+      ];
+
+    function changeView(viewName) {
+      document
+        .querySelectorAll(".view")
+        .forEach((view) => {
+          view.classList.toggle(
+            "active",
+            view.id === `view-${viewName}`
+          );
+        });
+
+      document
+        .querySelectorAll(
+          ".navigation button"
+        )
+        .forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.dataset.view === viewName
+          );
+        });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    document
+      .querySelectorAll(
+        ".navigation button"
+      )
+      .forEach((button) => {
+        button.addEventListener(
+          "click",
+          () => {
+            changeView(
+              button.dataset.view
+            );
+          }
+        );
+      });
+
+    function createPropertyCard(house) {
+      return `
+        <article class="property-card">
+          <div
+            class="property-photo"
+            style="
+              background-image:
+                url('${house.image}');
+            "
+          >
+            <div class="property-badges">
+              <span class="tag tag-gold">
+                ${house.status}
+              </span>
+
+              <span class="tag">
+                ${house.city}
+              </span>
+            </div>
+          </div>
+
+          <div class="property-body">
+            <h3>
+              ${house.name}
+            </h3>
+
+            <div class="property-location">
+              ${house.description}
+            </div>
+
+            <div class="property-metrics">
+              <div class="metric">
+                <label>Valeur</label>
+                <strong>
+                  ${house.value}
+                </strong>
+              </div>
+
+              <div class="metric">
+                <label>Équité</label>
+                <strong>
+                  ${house.equity}
+                </strong>
+              </div>
+
+              <div class="metric">
+                <label>Revenu net</label>
+                <strong>
+                  ${house.income}
+                </strong>
+              </div>
+
+              <div class="metric">
+                <label>Financement</label>
+                <strong>
+                  ${house.financed} %
+                </strong>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span
+                style="
+                  width:
+                    ${house.financed}%;
+                "
+              ></span>
+            </div>
+
+            <div class="property-actions">
+              <button
+                class="button"
+                onclick="
+                  openPropertyModal(
+                    ${house.id}
+                  )
+                "
+              >
+                Voir la fiche
+              </button>
+
+              <button
+                class="button"
+                onclick="
+                  showToast(
+                    'Rapport de ${house.name} ouvert.'
+                  )
+                "
+              >
+                Rapport
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProperties() {
+      document.getElementById(
+        "homePropertyGrid"
+      ).innerHTML =
+        houses
+          .slice(0, 3)
+          .map(createPropertyCard)
+          .join("");
+
+      document.getElementById(
+        "portfolioGrid"
+      ).innerHTML =
+        houses
+          .map(createPropertyCard)
+          .join("");
+    }
+
+    function openPropertyModal(houseId) {
+      const house =
+        houses.find(
+          (item) =>
+            item.id === houseId
+        );
+
+      if (!house) {
+        return;
+      }
+
+      document.getElementById(
+        "modalPropertyName"
+      ).textContent =
+        house.name;
+
+      document.getElementById(
+        "modalPropertyPhoto"
+      ).style.backgroundImage =
+        `url('${house.image}')`;
+
+      document.getElementById(
+        "modalPropertyDetails"
+      ).innerHTML = `
+        <div class="list-item">
+          <strong>Localisation</strong>
+          <p>${house.city}</p>
+        </div>
+
+        <div class="list-item">
+          <strong>Statut</strong>
+          <p>${house.status}</p>
+        </div>
+
+        <div class="list-item">
+          <strong>Valeur</strong>
+          <p>${house.value}</p>
+        </div>
+
+        <div class="list-item">
+          <strong>Équité</strong>
+          <p>${house.equity}</p>
+        </div>
+
+        <div class="list-item">
+          <strong>Revenu net</strong>
+          <p>${house.income}</p>
+        </div>
+
+        <div class="list-item">
+          <strong>Description</strong>
+          <p>${house.description}</p>
+        </div>
+      `;
+
+      document.getElementById(
+        "propertyModal"
+      ).classList.add("open");
+    }
+
+    function closePropertyModal() {
+      document.getElementById(
+        "propertyModal"
+      ).classList.remove("open");
+    }
+
+    document.getElementById(
+      "propertyModal"
+    ).addEventListener(
+      "click",
+      (event) => {
+        if (
+          event.target.id ===
+          "propertyModal"
+        ) {
+          closePropertyModal();
+        }
+      }
+    );
+
+    function renderAccount() {
+      const formattedValue =
+        account.estimatedValue
+          .toFixed(2)
+          .replace(".", ",");
+
+      const formattedIncome =
+        account.income
+          .toFixed(2)
+          .replace(".", ",");
+
+      document.getElementById(
+        "sidebarContribution"
+      ).textContent =
+        `${account.contribution} $ / mois`;
+
+      document.getElementById(
+        "sidebarUnits"
+      ).textContent =
+        account.units;
+
+      document.getElementById(
+        "sidebarValue"
+      ).textContent =
+        `${formattedValue} $`;
+
+      document.getElementById(
+        "homeContribution"
+      ).textContent =
+        `${account.contribution} $`;
+
+      document.getElementById(
+        "homeUnits"
+      ).textContent =
+        account.units;
+
+      document.getElementById(
+        "homeValue"
+      ).textContent =
+        `${formattedValue} $`;
+
+      document.getElementById(
+        "homeIncome"
+      ).textContent =
+        `${formattedIncome} $`;
+
+      document.getElementById(
+        "monthlyContribution"
+      ).value =
+        account.contribution;
+
+      document.getElementById(
+        "accountSummary"
+      ).textContent =
+        `${account.contribution} $ par mois · ` +
+        `${account.units} unités · ` +
+        `${formattedValue} $ estimés`;
+    }
+
+    function openContribution() {
+      changeView("account");
+
+      setTimeout(() => {
+        document.getElementById(
+          "monthlyContribution"
+        ).focus();
+      }, 300);
+    }
+
+    function saveContribution() {
+      const input =
+        document.getElementById(
+          "monthlyContribution"
+        );
+
+      const newContribution =
+        Number(input.value);
+
+      if (
+        !newContribution ||
+        newContribution < 1
+      ) {
+        showToast(
+          "Entrez un montant valide."
+        );
+
+        return;
+      }
+
+      account.contribution =
+        Math.round(newContribution);
+
+      account.units +=
+        account.contribution;
+
+      account.estimatedValue =
+        account.units * 1.032;
+
+      account.income =
+        account.units * 0.03464;
+
+      localStorage.setItem(
+        "uOwnAccount",
+        JSON.stringify(account)
+      );
+
+      renderAccount();
+
+      showToast(
+        "Contribution enregistrée."
+      );
+    }
+
+    function renderPosts() {
+      document.getElementById(
+        "communityFeed"
+      ).innerHTML =
+        posts
+          .map(
+            (post) => `
+              <div class="list-item">
+                <strong>
+                  Membre U Own
+                </strong>
+
+                <p>
+                  ${post}
+                </p>
+              </div>
+            `
+          )
+          .join("");
+    }
+
+    function publishPost() {
+      const input =
+        document.getElementById(
+          "communityPost"
+        );
+
+      const value =
+        input.value.trim();
+
+      if (!value) {
+        showToast(
+          "Écrivez une publication."
+        );
+
+        return;
+      }
+
+      posts.unshift(value);
+
+      localStorage.setItem(
+        "uOwnPosts",
+        JSON.stringify(posts)
+      );
+
+      input.value = "";
+
+      renderPosts();
+
+      showToast(
+        "Publication ajoutée."
+      );
+    }
+
+    function showToast(message) {
+      const toast =
+        document.getElementById(
+          "toast"
+        );
+
+      toast.textContent =
+        message;
+
+      toast.classList.add(
+        "visible"
+      );
+
+      clearTimeout(
+        showToast.timer
+      );
+
+      showToast.timer =
+        setTimeout(() => {
+          toast.classList.remove(
+            "visible"
+          );
+        }, 2200);
+    }
+
+    document.getElementById(
+      "globalSearch"
+    ).addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          event.key !== "Enter"
+        ) {
+          return;
+        }
+
+        const query =
+          event.target.value
+            .trim()
+            .toLowerCase();
+
+        if (
+          query.includes("maison") ||
+          query.includes("propriété") ||
+          query.includes("portefeuille")
+        ) {
+          changeView("portfolio");
+        } else if (
+          query.includes("membre") ||
+          query.includes("mentor") ||
+          query.includes("communauté")
+        ) {
+          changeView("community");
+        } else if (
+          query.includes("argent") ||
+          query.includes("rapport") ||
+          query.includes("transparence")
+        ) {
+          changeView("transparency");
+        } else if (
+          query.includes("compte") ||
+          query.includes("contribution") ||
+          query.includes("unité")
+        ) {
+          changeView("account");
+        } else {
+          changeView("home");
+        }
+      }
+    );
+
+    renderProperties();
+    renderAccount();
+    renderPosts();
+  </script>
+</body>
+</html>
